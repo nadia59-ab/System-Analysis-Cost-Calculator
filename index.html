@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554"><title>System Analysis Cost Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/><circle cx="8" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="6" r="1"/></svg></div>
+    <div class="brand-copy"><div class="brand-line"><h1>System Analysis Cost Calculator</h1><span class="version">MVP 1.0</span></div><p>System Analysis Phase <i></i> حاسبة تكاليف مرحلة التحليل</p></div>
+    <button id="resetBtn" class="reset-btn" type="button"><span aria-hidden="true">↺</span> إعادة تعيين</button>
+  </div></header>
+  <main class="dashboard">
+    <section class="page-intro"><div><p class="eyebrow">PROJECT WORKSPACE <span>•</span> مساحة المشروع</p><h2>صورة أوضح لتكلفة التحليل.</h2><p class="intro-note">قدّر ميزانية مرحلة تحليل النظام وتابع أثر كل بند على مشروعك.</p></div><div class="intro-stamp"><span class="stamp-icon">◷</span><div><b>تحليل مالي مباشر</b><small>تتحدث النتائج تلقائياً مع كل تغيير</small></div></div></section>
+    <section class="panel project-panel"><div class="panel-heading"><div><span class="section-index">01</span><h3>Project Information <em>|</em> بيانات المشروع</h3></div><span class="panel-kicker">PROJECT DETAILS</span></div>
+      <div class="project-grid">
+        <label class="field"><span>اسم المشروع <small>PROJECT NAME</small></span><input id="projectName" type="text" value="Hospital Management System" dir="auto"></label>
+        <label class="field"><span>اسم المؤسسة <small>ORGANIZATION</small></span><input id="organizationName" type="text" placeholder="أدخل اسم المؤسسة" dir="auto"></label>
+        <label class="field"><span>ميزانية المشروع <small>PROJECT BUDGET</small></span><div class="input-wrap"><input id="budget" type="number" min="1" step="any" value="100000" inputmode="decimal"><b>EGP</b></div><small class="error" id="budgetError"></small></label>
+        <label class="field"><span>نسبة الخصم <small>DISCOUNT RATE</small></span><div class="input-wrap"><input id="discount" type="number" min="0" max="100" step="any" value="8" inputmode="decimal"><b>%</b></div><small class="error" id="discountError"></small></label>
+      </div>
+    </section>
+    <section class="panel costs-panel"><div class="panel-heading"><div><span class="section-index">02</span><h3>System Analysis Costs <em>|</em> تكاليف مرحلة التحليل</h3></div><span class="editable-tag"><span></span> المبالغ قابلة للتعديل</span></div>
+      <div class="cost-table-wrap"><table class="cost-table"><thead><tr><th>#</th><th>بند التكلفة <small>COST ITEM</small></th><th>الفئة <small>CATEGORY</small></th><th>التكلفة <small>AMOUNT (EGP)</small></th><th>النسبة <small>SHARE</small></th></tr></thead><tbody id="costRows"></tbody></table></div>
+    </section>
+    <section class="overview-section"><div class="section-title"><div><span class="section-index">03</span><h3>Financial Overview <em>|</em> الملخص المالي</h3></div><span>LIVE CALCULATION</span></div>
+      <div class="summary-grid">
+        <article class="summary-card total-card"><div class="summary-top"><span>إجمالي تكلفة التحليل</span><b class="summary-icon">Σ</b></div><strong id="totalValue">85,000</strong><small>EGP <i>•</i> Total Analysis Cost</small><div class="card-rule"></div></article>
+        <article class="summary-card data-card"><div class="summary-top"><span>تكلفة جمع البيانات</span><b class="summary-icon">⌕</b></div><strong id="dataValue">18,000</strong><small>EGP <i>•</i> Data Collection</small><div class="card-rule"></div></article>
+        <article class="summary-card savings-card"><div class="summary-top"><span>التوفير المتوقع</span><b class="summary-icon">↘</b></div><strong id="savingsValue">6,800</strong><small>EGP <i>•</i> Expected Savings</small><div class="card-rule"></div></article>
+        <article class="summary-card final-card"><div class="summary-top"><span>التكلفة بعد الخصم</span><b class="summary-icon">✓</b></div><strong id="finalValue">78,200</strong><small>EGP <i>•</i> Cost After Discount</small><div class="card-rule"></div></article>
+      </div>
+    </section>
+    <div class="analysis-grid">
+      <section class="panel chart-panel"><div class="panel-heading"><div><span class="section-index">04</span><h3>Cost Distribution <em>|</em> توزيع التكاليف</h3></div><span class="panel-kicker">BY COST ITEM</span></div><div class="chart-content"><div class="chart-box"><canvas id="costChart" aria-label="Cost distribution doughnut chart"></canvas><div class="chart-center"><small>إجمالي التحليل</small><b id="chartTotal">85,000</b><span>EGP</span></div></div><div id="chartLegend" class="chart-legend"></div></div></section>
+      <section class="panel budget-panel"><div class="panel-heading"><div><span class="section-index">05</span><h3>Budget Analysis <em>|</em> تحليل الميزانية</h3></div><span class="panel-kicker">BUDGET HEALTH</span></div><div class="budget-list">
+        <div><span>ميزانية المشروع</span><b id="budgetReadout">100,000 EGP</b></div><div><span>إجمالي تكلفة التحليل</span><b id="budgetTotal">85,000 EGP</b></div><div class="budget-separator"><span>المتبقي قبل الخصم</span><b id="remainingBefore">15,000 EGP</b></div><div><span>نسبة الخصم</span><b id="discountReadout">8%</b></div><div><span>التوفير المتوقع</span><b class="green-value" id="savingsReadout">6,800 EGP</b></div><div><span>التكلفة النهائية بعد الخصم</span><b id="finalReadout">78,200 EGP</b></div><div class="budget-separator last"><span>المتبقي بعد الخصم</span><b id="remainingAfter">21,800 EGP</b></div>
+      </div><div class="progress-area"><div class="progress-label"><span>استهلاك الميزانية بعد الخصم</span><b id="progressText">78.2%</b></div><div class="progress-track"><span id="progressBar"></span></div></div><div id="budgetStatus" class="status-pill good" role="status">✓ ضمن حدود الميزانية</div></section>
+    </div>
+    <section class="panel collection-panel"><div class="panel-heading"><div><span class="section-index">06</span><h3>Data Collection Methods <em>|</em> أساليب جمع البيانات</h3></div><span class="panel-kicker">3 METHODS</span></div><div id="methodCards" class="method-grid"></div><div class="method-total"><span>إجمالي تكلفة جمع البيانات <small>DATA COLLECTION TOTAL</small></span><b id="methodTotal">18,000 <small>EGP</small></b></div></section>
+    <section class="report-banner"><div><span class="report-symbol">↗</span><div><h3>تقريرك جاهز في أي وقت</h3><p>صدّر ملخصاً منظماً بأحدث بيانات المشروع والتكاليف.</p></div></div><button id="exportBtn" type="button" class="export-btn"><span>↓</span> Export PDF Report <small>| تصدير التقرير</small></button></section>
+    <footer>System Analysis Cost Calculator <span>•</span> MVP 1.0 <span>•</span> جميع الحسابات تخص مرحلة تحليل النظام فقط</footer>
+  </main>
+</body></html>
